@@ -112,13 +112,19 @@ extension Storage {
 
 // MARK: - Helpers
 struct AnyApp: Identifiable {
+	// stored because deleting the app clears its uuid, and a changing id makes SwiftUI close and reopen the screen
+	let id: String
 	let base: AppInfoPresentable
-	var archive: Bool = false
-	var signAndInstall: Bool = false
-	var remoteSigning: Bool = false
+	let archive: Bool
+	let signAndInstall: Bool
+	let remoteSigning: Bool
 
-	var id: String {
-		base.uuid ?? UUID().uuidString
+	init(base: AppInfoPresentable, archive: Bool = false, signAndInstall: Bool = false, remoteSigning: Bool = false) {
+		self.id = base.uuid ?? UUID().uuidString
+		self.base = base
+		self.archive = archive
+		self.signAndInstall = signAndInstall
+		self.remoteSigning = remoteSigning
 	}
 }
 

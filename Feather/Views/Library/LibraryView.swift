@@ -233,7 +233,7 @@ struct LibraryView: View {
 			}
 			.fullScreenCover(item: $_selectedSigningAppPresenting) { app in
 				SigningView(app: app.base, signAndInstall: app.signAndInstall, remoteSigning: app.remoteSigning)
-					.compatNavigationTransition(id: app.base.uuid ?? "", ns: _namespace)
+					.compatNavigationTransition(id: app.id, ns: _namespace)
 			}
 			.sheet(item: $_selectedDecryptAppPresenting) { app in
 				DecryptView(app: app.base)
